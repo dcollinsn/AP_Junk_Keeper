@@ -31,6 +31,15 @@ Junk Keeper:
         some_other_slot: 0
 ```
 
+## I only want to junk keep one slot
+
+```yaml
+Junk Keeper:
+    junk_keep_percentage: 0
+    slot_exceptions:
+        that_slot: 75
+```
+
 ## AI use disclosure
 
 None used.
