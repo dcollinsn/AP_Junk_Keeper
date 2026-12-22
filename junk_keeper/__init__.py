@@ -62,6 +62,11 @@ class JunkKeeperWorld(World):
             target_exclusions = int(excludable_item_count * keep_rate)
             max_exclusions = sum(1 for location in info.unfilled_locations if location.progress_type != PRIORITY)
             already_excluded = sum(1 for location in info.unfilled_locations if location.progress_type == EXCLUDED)
-            self.random.shuffle(info.unfilled_locations)
-            for i in range(already_excluded, min(target_exclusions, max_exclusions)):
-                info.unfilled_locations[i].progress_type = EXCLUDED
+            can_be_excluded = [
+                location
+                for location in info.unfilled_locations
+                if location.progress_type not in (PRIORITY, EXCLUDED)
+            ]
+            self.random.shuffle(can_be_excluded)
+            for i in range(min(target_exclusions, max_exclusions) - already_excluded):
+                can_be_excluded[i].progress_type = EXCLUDED
